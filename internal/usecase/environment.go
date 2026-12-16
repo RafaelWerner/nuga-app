@@ -5,6 +5,8 @@ import (
 	"nuga_ui/config"
 	"nuga_ui/internal/interfaces"
 	"nuga_ui/pkg/github"
+	"os"
+	"os/exec"
 	go_runtime "runtime"
 
 	"github.com/jpillora/overseer"
@@ -62,5 +64,12 @@ func (e *EnvironmentUsecase) CheckUpdates() {
 
 // Restart app
 func (e *EnvironmentUsecase) Restart() {
+	if go_runtime.GOOS == "windows" {
+		exe, err := os.Executable()
+		if err == nil && exec.Command(exe).Start() == nil {
+			os.Exit(0)
+		}
+		return
+	}
 	overseer.Restart()
 }

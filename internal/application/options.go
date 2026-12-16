@@ -37,7 +37,7 @@ func (a *Application) GetOptions() *options.App {
 
 	minWidth := 730
 	minHeight := 600
-	if os == "linux" {
+	if os != dto.MacOS {
 		minWidth = 800
 		minHeight = 730
 	}
