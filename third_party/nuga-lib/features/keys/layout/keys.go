@@ -22,6 +22,10 @@ func FindKeyCode(name KeyName) uint32 {
 // FindKeyNameByShortCode finds key name by short code
 func FindKeyNameByShortCode(code byte) KeyName {
 	for k, v := range Keys {
+		// firmware-specific codes (low byte 0x02) share short codes with regular keys
+		if v.Code&0xFF == 0x02 {
+			continue
+		}
 		if ToShortKeyCode(v.Code) == code {
 			return k
 		}

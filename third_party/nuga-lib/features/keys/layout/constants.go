@@ -137,6 +137,31 @@ const (
 	KeyFnDown                  KeyName = "fn_down"
 	KeyFnLeft                  KeyName = "fn_left"
 	KeyFnRight                 KeyName = "fn_right"
+	KeyFnEsc                   KeyName = "fn_esc"
+	KeyFnShiftNum1             KeyName = "fn_shift_num1"
+	KeyFnShiftNum2             KeyName = "fn_shift_num2"
+	KeyFnShiftNum3             KeyName = "fn_shift_num3"
+	KeyFnShiftNum4             KeyName = "fn_shift_num4"
+	KeyFnShiftNum5             KeyName = "fn_shift_num5"
+	KeyFnShiftNum6             KeyName = "fn_shift_num6"
+	KeyFnShiftNum7             KeyName = "fn_shift_num7"
+	KeyFnShiftNum8             KeyName = "fn_shift_num8"
+	KeyFnShiftNum9             KeyName = "fn_shift_num9"
+	KeyFnShiftNum0             KeyName = "fn_shift_num0"
+	KeyFnShiftMinus            KeyName = "fn_shift_minus"
+	KeyFnShiftEqual            KeyName = "fn_shift_equal"
+	KeyNuphyBrightnessDown     KeyName = "nuphy_brightness_down"
+	KeyNuphyBrightnessUp       KeyName = "nuphy_brightness_up"
+	KeyNuphyMissionControl     KeyName = "nuphy_mission_control"
+	KeyNuphyLaunchpad          KeyName = "nuphy_launchpad"
+	KeyNuphyDictation          KeyName = "nuphy_dictation"
+	KeyNuphySearch             KeyName = "nuphy_search"
+	KeyNuphyPrevTrack          KeyName = "nuphy_prev_track"
+	KeyNuphyPlayPause          KeyName = "nuphy_play_pause"
+	KeyNuphyNextTrack          KeyName = "nuphy_next_track"
+	KeyNuphyMute               KeyName = "nuphy_mute"
+	KeyNuphyVolumeDown         KeyName = "nuphy_volume_down"
+	KeyNuphyVolumeUp           KeyName = "nuphy_volume_up"
 	KeyMacSearch               KeyName = "mac_search"
 	KeyF1                      KeyName = "f1"
 	KeyF2                      KeyName = "f2"
@@ -270,30 +295,43 @@ var Keys = map[KeyName]KeyDescription{
 	KeyBacklightColorPrevious:  {"Backlight Color Previous", 0x00020012, GroupBacklight},
 	KeyBacklightColorNext:      {"Backlight Color Next", 0x00030012, GroupBacklight},
 	KeyScreenshot:              {"Screenshot", 0x18000002, GroupSpecial},
-	KeyPrintScreen:             {"Print Screen", 0x46000000, GroupSpecial},
-	KeyUp:                      {"Up", 0x52000000, GroupNavigation},
-	KeyDown:                    {"Down", 0x51000000, GroupNavigation},
-	KeyLeft:                    {"Left", 0x50000000, GroupNavigation},
-	KeyRight:                   {"Right", 0x4f000000, GroupNavigation},
-	ScrollLock:                 {"Scroll Lock", 0x47000000, GroupSpecial},
-	NumLock:                    {"Num Lock", 0x53000000, GroupSpecial},
-	NumPadDivide:               {"NumPad Divide", 0x54000000, GroupNumPad},
-	NumPadMultiply:             {"NumPad Multiply", 0x55000000, GroupNumPad},
-	NumPadSubtract:             {"NumPad Subtract", 0x56000000, GroupNumPad},
-	NumPadAdd:                  {"NumPad Add", 0x57000000, GroupNumPad},
-	NumPadEnter:                {"NumPad Enter", 0x58000000, GroupNumPad},
-	NumPadDot:                  {"NumPad Dot", 0x63000000, GroupNumPad},
-	NumPadComma:                {"NumPad Comma", 0x85000000, GroupNumPad},
-	NumPad1:                    {"NumPad 1", 0x59000000, GroupNumPad},
-	NumPad2:                    {"NumPad 2", 0x5a000000, GroupNumPad},
-	NumPad3:                    {"NumPad 3", 0x5b000000, GroupNumPad},
-	NumPad4:                    {"NumPad 4", 0x5c000000, GroupNumPad},
-	NumPad5:                    {"NumPad 5", 0x5d000000, GroupNumPad},
-	NumPad6:                    {"NumPad 6", 0x5e000000, GroupNumPad},
-	NumPad7:                    {"NumPad 7", 0x5f000000, GroupNumPad},
-	NumPad8:                    {"NumPad 8", 0x60000000, GroupNumPad},
-	NumPad9:                    {"NumPad 9", 0x61000000, GroupNumPad},
-	NumPad0:                    {"NumPad 0", 0x62000000, GroupNumPad},
+	// NuPhy firmware media functions (Fn + Shift + number row on Halo65)
+	KeyNuphyBrightnessDown: {"Brightness Down (NuPhy)", 0x20000002, GroupMultimedia},
+	KeyNuphyBrightnessUp:   {"Brightness Up (NuPhy)", 0x21000002, GroupMultimedia},
+	KeyNuphyMissionControl: {"Mission Control (NuPhy)", 0x22000002, GroupMultimedia},
+	KeyNuphyLaunchpad:      {"Launchpad (NuPhy)", 0x23000002, GroupMultimedia},
+	KeyNuphyDictation:      {"Dictation (NuPhy)", 0x24000002, GroupMultimedia},
+	KeyNuphySearch:         {"Search (NuPhy)", 0x25000002, GroupMultimedia},
+	KeyNuphyPrevTrack:      {"Previous Track (NuPhy)", 0x26000002, GroupMultimedia},
+	KeyNuphyPlayPause:      {"Play/Pause (NuPhy)", 0x27000002, GroupMultimedia},
+	KeyNuphyNextTrack:      {"Next Track (NuPhy)", 0x28000002, GroupMultimedia},
+	KeyNuphyMute:           {"Mute (NuPhy)", 0x29000002, GroupMultimedia},
+	KeyNuphyVolumeDown:     {"Volume Down (NuPhy)", 0x2a000002, GroupMultimedia},
+	KeyNuphyVolumeUp:       {"Volume Up (NuPhy)", 0x2b000002, GroupMultimedia},
+	KeyPrintScreen:         {"Print Screen", 0x46000000, GroupSpecial},
+	KeyUp:                  {"Up", 0x52000000, GroupNavigation},
+	KeyDown:                {"Down", 0x51000000, GroupNavigation},
+	KeyLeft:                {"Left", 0x50000000, GroupNavigation},
+	KeyRight:               {"Right", 0x4f000000, GroupNavigation},
+	ScrollLock:             {"Scroll Lock", 0x47000000, GroupSpecial},
+	NumLock:                {"Num Lock", 0x53000000, GroupSpecial},
+	NumPadDivide:           {"NumPad Divide", 0x54000000, GroupNumPad},
+	NumPadMultiply:         {"NumPad Multiply", 0x55000000, GroupNumPad},
+	NumPadSubtract:         {"NumPad Subtract", 0x56000000, GroupNumPad},
+	NumPadAdd:              {"NumPad Add", 0x57000000, GroupNumPad},
+	NumPadEnter:            {"NumPad Enter", 0x58000000, GroupNumPad},
+	NumPadDot:              {"NumPad Dot", 0x63000000, GroupNumPad},
+	NumPadComma:            {"NumPad Comma", 0x85000000, GroupNumPad},
+	NumPad1:                {"NumPad 1", 0x59000000, GroupNumPad},
+	NumPad2:                {"NumPad 2", 0x5a000000, GroupNumPad},
+	NumPad3:                {"NumPad 3", 0x5b000000, GroupNumPad},
+	NumPad4:                {"NumPad 4", 0x5c000000, GroupNumPad},
+	NumPad5:                {"NumPad 5", 0x5d000000, GroupNumPad},
+	NumPad6:                {"NumPad 6", 0x5e000000, GroupNumPad},
+	NumPad7:                {"NumPad 7", 0x5f000000, GroupNumPad},
+	NumPad8:                {"NumPad 8", 0x60000000, GroupNumPad},
+	NumPad9:                {"NumPad 9", 0x61000000, GroupNumPad},
+	NumPad0:                {"NumPad 0", 0x62000000, GroupNumPad},
 }
 
 //revive:enable

@@ -3,7 +3,7 @@
   import { fsd } from 'feature-sliced-svelte'
 
   import { selectedKeyStore } from '$entities/keys'
-  import { DeviceSupports } from '$features/device'
+  import { DeviceSupports, OSModeSelect } from '$features/device'
   import { EditMacroModal } from '$features/keys'
   import { KeySettings, KeysNotSupported } from '$widgets'
 
@@ -13,9 +13,13 @@
 <div use:fsd={'pages/KeysPage'}>
   <Stack gap="m">
     <DeviceSupports capability="keys">
+      <OSModeSelect />
       <KeySettings keyCode={selectedKey.code} />
       {#if selectedKey?.secondaryCode}
         <KeySettings keyCode={selectedKey.secondaryCode} secondary />
+      {/if}
+      {#if selectedKey?.tertiaryCode}
+        <KeySettings keyCode={selectedKey.tertiaryCode} secondary shifted />
       {/if}
       {#if selectedKey.readonly && selectedKey.code !== 'none'}
         <Typography align="center" color="tertiary" variant="caption-m">

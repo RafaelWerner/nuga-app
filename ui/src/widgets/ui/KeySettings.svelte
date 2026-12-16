@@ -3,7 +3,7 @@
 
   import {
     actionChanged,
-    getShortName,
+    getPositionName,
     type KeyAction,
     keyMapStore,
   } from '$entities/keys'
@@ -13,9 +13,11 @@
     KeystrokeInput,
     SelectMacros,
   } from '$features/keys'
+  import { modeStore } from '$shared/model'
 
   export let keyCode: string
   export let secondary: boolean = false
+  export let shifted: boolean = false
 
   let selectedType = 'none'
 
@@ -36,10 +38,12 @@
     (() => {
       selectedType = currentType
     })()
-  $: keyTitle = getShortName(keyCode)
+  $: keyTitle = getPositionName(keyCode, $modeStore)
 </script>
 
-<FormGroup title={secondary ? `Fn + ${keyTitle}` : undefined}>
+<FormGroup
+  title={secondary ? `Fn + ${shifted ? 'Shift + ' : ''}${keyTitle}` : undefined}
+>
   <FormRow title="Custom">
     <CustomActionToggle {keyCode} on:restore={handleChange} />
   </FormRow>
