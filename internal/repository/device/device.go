@@ -4,6 +4,7 @@ package device
 import (
 	"github.com/mishamyrt/nuga-lib"
 	"github.com/mishamyrt/nuga-lib/dump"
+	"log"
 )
 
 // Repository represents device repository
@@ -32,6 +33,7 @@ func (r *Repository) Connect() string {
 	if r.dev == nil {
 		r.dev, err = nuga.Open()
 		if err != nil {
+			log.Printf("Error while connecting: %v", err)
 			return ""
 		}
 	}

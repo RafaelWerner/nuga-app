@@ -42,3 +42,4 @@ require (
 )
 
 // replace github.com/wailsapp/wails/v2 v2.5.1 => /Users/mishamyrt/go/pkg/mod
+replace github.com/mishamyrt/nuga-lib => ./third_party/nuga-lib

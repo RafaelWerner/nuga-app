@@ -3,6 +3,7 @@ package usecase
 import (
 	"context"
 	"nuga_ui/internal/dto"
+	"nuga_ui/internal/errors"
 	"nuga_ui/internal/interfaces"
 
 	"github.com/mishamyrt/nuga-lib"
@@ -60,6 +61,10 @@ func (l *LightsUsecase) GetLightState() (dto.LightState, error) {
 // GetBacklightColors returns backlight colors
 func (l *LightsUsecase) GetBacklightColors() (dto.BacklightColors, error) {
 	dev := l.repo.Device.Get()
+	// ponytail: only guarded here, it races with the disconnect after a failed ping
+	if dev == nil {
+		return nil, errors.ErrNotConnected
+	}
 	mode := l.repo.Settings.GetMode()
 	colors, err := dev.Features.Light.GetBacklightColors()
 	if err != nil {
