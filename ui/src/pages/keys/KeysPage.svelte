@@ -4,7 +4,7 @@
 
   import { selectedKeyStore } from '$entities/keys'
   import { DeviceSupports, OSModeSelect } from '$features/device'
-  import { EditMacroModal } from '$features/keys'
+  import { EditMacroModal, SaveKeysButton } from '$features/keys'
   import { KeySettings, KeysNotSupported } from '$widgets'
 
   $: selectedKey = $selectedKeyStore
@@ -26,6 +26,7 @@
           This button is read-only. Its actions cannot be changed
         </Typography>
       {/if}
+      <SaveKeysButton />
       <KeysNotSupported slot="not-supported" />
     </DeviceSupports>
   </Stack>

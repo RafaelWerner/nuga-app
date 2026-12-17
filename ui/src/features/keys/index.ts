@@ -1,6 +1,7 @@
 export * from './macro'
 export * from './record-keystroke'
 export * from './restore-default'
+export * from './save-keys'
 export * from './select-action'
 export * from './select-key'
 export * from './select-theme'
