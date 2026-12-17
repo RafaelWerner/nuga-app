@@ -22,6 +22,10 @@ Application for controlling NuPhy® keyboards.
 4. The application requests permission to Input Monitoring. This is required to work with the USB HID device. Grant permission.
 5. Restart the app
 
+### Windows
+
+1. Build `Nuga.exe` (see [Build](#build)) and run it. It needs the WebView2 runtime, which ships with Windows 10/11.
+
 ## Development
 
 For local development, you need to set up environments. For this purpose you will need:
@@ -60,6 +64,8 @@ For native builds, there are targets in the Makefile:
 
 - `build/darwin` – To build macOS app (arm64, amd64)
 - `build/linux` – To build Linux app binary (arm64, amd64)
+
+- Windows (cross-built in Docker, from any OS): `docker build -f build/windows/Dockerfile -o dist .`
 
 The `build` command is a common alias for these commands and performs a build on the OS that is currently in use.
 

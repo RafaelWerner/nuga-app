@@ -19,9 +19,8 @@ func CurrentOS() OS {
 	switch runtime.GOOS {
 	case "darwin":
 		return MacOS
-	case "windows":
-		return Windows
 	}
+	// ponytail: no Windows skin exists, Windows uses the Linux one
 	return Linux
 }
 

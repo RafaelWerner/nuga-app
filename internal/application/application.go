@@ -6,6 +6,7 @@ import (
 	"embed"
 	"log"
 	"nuga_ui/internal/interfaces"
+	"runtime"
 
 	"github.com/jpillora/overseer"
 	"github.com/wailsapp/wails/v2"
@@ -43,6 +44,11 @@ func (a *Application) OnShutdown(_ context.Context) {
 
 // Start application in background
 func (a *Application) Start() {
+	// overseer restarts via SIGTERM, which Windows cannot send
+	if runtime.GOOS == "windows" {
+		a.startWindow(overseer.State{})
+		return
+	}
 	overseer.Run(overseer.Config{
 		Program:       a.startWindow,
 		RestartSignal: overseer.SIGTERM,
