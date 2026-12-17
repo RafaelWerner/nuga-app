@@ -1,6 +1,8 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte'
 
+  import { modeStore } from '$shared/model'
+
   import { getShortName, keyNameFromEvent } from '../lib'
   import StepInput from './StepInput.svelte'
 
@@ -33,7 +35,7 @@
     active = false
   }
 
-  $: name = getShortName(keyName)
+  $: name = getShortName(keyName, $modeStore)
 </script>
 
 <StepInput {active} on:click={startRecording}>

@@ -1,6 +1,8 @@
 <script lang="ts">
   import { fsd } from 'feature-sliced-svelte'
 
+  import { modeStore } from '$shared/model'
+
   import { getShortName } from '../lib'
 
   export let ctrl = false
@@ -13,15 +15,15 @@
   const modifierStrings = ['ctrl', 'shift', 'alt', 'meta']
 
   $: isModifiersVisible = !modifierStrings.some((m) => key.includes(m))
-  $: symbol = key === 'none' ? '' : getShortName(key)
+  $: symbol = key === 'none' ? '' : getShortName(key, $modeStore)
 </script>
 
 <div class="shortcut" use:fsd={'entities/KeyShortcut'}>
   {#if isModifiersVisible}
     <span class="modifier" class:dimmed class:active={shift}>⇧</span>
-    <span class="modifier" class:dimmed class:active={ctrl}>⌃</span>
-    <span class="modifier" class:dimmed class:active={alt}>⌥</span>
-    <span class="modifier" class:dimmed class:active={meta}>⌘</span>
+    <span class="modifier" class:dimmed class:active={ctrl}>{getShortName('lctrl', $modeStore)}</span>
+    <span class="modifier" class:dimmed class:active={alt}>{getShortName('lalt', $modeStore)}</span>
+    <span class="modifier" class:dimmed class:active={meta}>{getShortName('lmeta', $modeStore)}</span>
   {/if}
   <span class="key">{symbol}</span>
 </div>

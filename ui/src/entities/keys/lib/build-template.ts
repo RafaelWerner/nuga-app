@@ -12,6 +12,7 @@ function toKey (k: KeyDescription): Key {
     color: k.color ?? 'light',
     code: k.code ?? 'spacer',
     secondaryCode: k.secondaryCode,
+    tertiaryCode: k.tertiaryCode,
     readonly: k.readonly ?? false,
   }
 }

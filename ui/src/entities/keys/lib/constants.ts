@@ -40,6 +40,25 @@ export const defaultKey: Key = {
   readonly: true,
 }
 
+// Windows labels for the keys that differ from the macOS ones
+export const winShortKeyNames: Record<string, string> = {
+  lctrl: 'Ctrl',
+  rctrl: 'Ctrl',
+  lalt: 'Alt',
+  ralt: 'Alt',
+  lmeta: 'Win',
+  lmeta_alias: 'Win',
+  rmeta: 'Win',
+}
+
+// Layout positions are named after the macOS keys. In win mode the firmware
+// puts Win where Option is and Alt where Command is.
+export const winPositionKeys: Record<string, string> = {
+  lalt: 'lmeta',
+  lmeta: 'lalt',
+  rmeta: 'ralt',
+}
+
 export const shortKeyNames: Record<string, string> = {
   lctrl: '⌃',
   rctrl: '⌃',
@@ -94,6 +113,7 @@ export const codelessKeyNames: Record<string, string> = {
   fn_down: 'Fn + Down',
   fn_right: 'Fn + Right',
   fn_up: 'Fn + Up',
+  fn_esc: 'Fn + Esc',
 }
 
 export const keyPrefixReplacements: Record<string, string> = {

@@ -1,6 +1,7 @@
 export type Key = {
   code: string | 'spacer'
   secondaryCode?: string
+  tertiaryCode?: string
   color: 'light' | 'dark' | 'orange' | 'yellow' | 'mint'
   width: number
   height: number

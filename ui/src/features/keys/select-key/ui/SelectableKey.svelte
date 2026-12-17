@@ -1,16 +1,17 @@
 <script lang="ts">
   import {
     changesMapStore,
-    getShortName,
+    getPositionName,
     type Key,
     keySelected,
     selectedKeyStore,
   } from '$entities/keys'
+  import { modeStore } from '$shared/model'
 
   export let key: Key
   export let location: [number, number]
 
-  const symbol = getShortName(key.code)
+  $: symbol = getPositionName(key.code, $modeStore)
 
   function handleClick (e: MouseEvent) {
     e.preventDefault()
